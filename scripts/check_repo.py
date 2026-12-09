@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "results"
 LEAN_DIR = ROOT / "lean"
+VERIFY_TIMEOUT_S = 300  # a verify.py that runs longer is a bug, not a slow proof
 
 
 def check_results() -> list[str]:
@@ -29,12 +30,20 @@ def check_results() -> list[str]:
         verifier = entry / "verify.py"
         if verifier.exists():
             print(f"[verify] Running {verifier.relative_to(ROOT)} ...")
-            proc = subprocess.run(
-                [sys.executable, str(verifier)],
-                cwd=entry,
-                capture_output=True,
-                text=True,
-            )
+            try:
+                proc = subprocess.run(
+                    [sys.executable, str(verifier)],
+                    cwd=entry,
+                    capture_output=True,
+                    text=True,
+                    timeout=VERIFY_TIMEOUT_S,
+                )
+            except subprocess.TimeoutExpired:
+                errors.append(
+                    f"{verifier.relative_to(ROOT)} timed out after {VERIFY_TIMEOUT_S}s "
+                    "(verify.py must be fast and deterministic; see AGENTS.md gate 2)"
+                )
+                continue
             if proc.returncode != 0:
                 errors.append(
                     f"{verifier.relative_to(ROOT)} failed (exit {proc.returncode}):\n"

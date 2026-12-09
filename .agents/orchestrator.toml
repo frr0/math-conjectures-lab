@@ -1,0 +1,49 @@
+# Settings for `orch` (agy-config/orchestrator). Rules: AGENTS.md section 4-6.
+base = "main"
+branch = "exp/{slug}"
+slug_field = "slug"                 # conjecture issue form; other issues: slug from the title
+check = "python3 scripts/check_repo.py"
+check_timeout_min = 15
+ci_timeout_min = 90                 # lean-checks builds Mathlib
+
+auto_merge = true                   # playground: merge after CI + passed review...
+risk_paths = [                      # ...except changes to the gates themselves
+  ".github/workflows/",
+  "lean/AxiomAudit.lean",
+  "scripts/check_repo.py",
+  "scripts/verify_lean.sh",
+  ".agents/",
+]
+outcome_labels = ["proved", "counterexample", "partial-result", "lean-verified"]
+
+review_focus = """
+For results: the main Lean theorem (first in its module, with a docstring quoting the source) states
+EXACTLY the issue's claim: same domain, quantifiers, offsets, each sequence defined as its OEIS name says.
+No weakened hypothesis, no finite range presented as "for all n". The README status and verification
+symbol (proved/counterexample/partial, check marks) match what Lean actually proves. Literature claim sourced.
+For pipeline/docs changes: consistent with AGENTS.md, nothing weakens a gate.
+"""
+
+[labels]
+ready = "open-target"
+working = "claimed"
+review = "needs-audit"
+parked = "parked"
+human = "needs-human"
+
+[roles.worker]
+engine = "claude"
+model = "sonnet"
+timeout_min = 60
+budget_usd = 3.0
+
+[roles.reviewer]
+engine = "agy"
+model = "gemini-4-carbon-medium"
+timeout_min = 20
+
+[roles.reviewer.fallback]
+engine = "claude"
+model = "sonnet"
+timeout_min = 20
+budget_usd = 1.0
