@@ -11,7 +11,7 @@ Before claiming a conjecture is resolved, complete every gate in order:
 
 1. **Exact Statement & Literature Check**
    - Record the exact mathematical statement, quantifiers, domain, and primary source (arXiv ID, OEIS ID, paper/book citation).
-   - Check that the exact statement is still open (no prior proof or counterexample under another name). If it is already resolved, stop: outcome `known`.
+   - Check that the exact statement is still open (no prior proof or counterexample under another name), starting from the venues in `docs/prior-art-venues.md`. If it is already resolved, stop: outcome `known`, and add the venue that revealed it to that file.
 2. **Computational Exploration (Python)**
    - Write `results/<slug>/explore.py` to test small/medium cases and search for counterexamples or structural patterns.
    - `explore.py` must finish in **under 10 minutes** on a laptop. A longer search is not run by the agent: write it with a `--limit` argument, note the command in the README under *Long searches*, and stop with outcome `parked` (it can run later as a homelab Job, which costs no tokens).
@@ -51,6 +51,8 @@ The pipeline is run by `orch` (deterministic orchestrator, config in `.agents/or
 ## 5. Budget and Stop Conditions
 Tokens are the scarce resource; CPU time is not. Stop early and say why: `parked` with a clear reason is a good outcome, a long fruitless attempt is not.
 
+Do not start a target whose issue has no attack plan: park it and ask for one.
+
 Stop with outcome `parked` when any of these happens:
 - after gate 2 there is neither a counterexample nor a concrete proof idea;
 - the same Lean goal has failed **3 times** with the same approach;
@@ -59,7 +61,7 @@ Stop with outcome `parked` when any of these happens:
 
 When parking, leave the branch pushed (draft PR not required) and write in the final reason: what was tried, what failed, and what the next attempt should try first.
 
-Do not: re-run CI checks locally more than needed, paste large outputs into your reasoning (redirect to a file and `tail`), or explore unrelated conjectures.
+Do not: write receipts, hashes, status reports or audits of audits (the product is the proof and its Lean module), re-run CI checks locally more than needed, paste large outputs into your reasoning (redirect to a file and `tail`), or explore unrelated conjectures.
 
 ## 6. Independent Review
 Every PR is reviewed by a **different agent session with fresh context** (`orch review --pr <n>`), and only after CI is green. The reviewer checks what CI cannot:
