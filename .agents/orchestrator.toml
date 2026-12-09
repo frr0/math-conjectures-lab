@@ -14,6 +14,9 @@ risk_paths = [                      # ...except changes to the gates themselves
   "scripts/verify_lean.sh",
   ".agents/",
 ]
+# Nobody here is a mathematician: Lean (CI) + the independent review are the guarantee.
+# When fix rounds run out, park the attempt instead of asking a human to judge it.
+on_exhausted = "parked"
 outcome_labels = ["proved", "counterexample", "partial-result", "lean-verified"]
 
 review_focus = """
