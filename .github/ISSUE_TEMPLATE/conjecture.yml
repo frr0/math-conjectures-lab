@@ -1,0 +1,32 @@
+name: Conjecture target
+description: A conjecture for the orchestrator (or a human) to work on
+title: "OEIS A______: <short name>"
+labels: ["open-target"]
+body:
+  - type: input
+    id: slug
+    attributes:
+      label: slug
+      description: Folder name under results/ and branch exp/<slug>. Lowercase, digits and dashes.
+      placeholder: oeis-a123456
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: OEIS ID, arXiv ID or citation, with the exact name of the conjecture in the entry (e.g. conjecture_2).
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Exact statement
+      description: Copy it as the source states it, with every quantifier, domain and offset. The reviewer checks the Lean theorem against this text.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Known partial results, previous attempts (link parked issues), ideas.
