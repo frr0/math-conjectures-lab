@@ -26,6 +26,13 @@ body:
     validations:
       required: true
   - type: textarea
+    id: plan
+    attributes:
+      label: Why it matters and attack plan
+      description: One or two lines each. Why this target is worth the tokens (more than one more easy entry), and the first concrete approach (computation, known technique, Lean strategy). No plan, no run.
+    validations:
+      required: true
+  - type: textarea
     id: notes
     attributes:
       label: Notes
