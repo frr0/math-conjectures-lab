@@ -32,7 +32,9 @@ Before claiming a conjecture is resolved, complete every gate in order:
 - A finite check ("for n ≤ 10⁶") is a *finite computational screen*, never a proof, whatever the size of the range.
 
 ## 4. Automated GitHub Pipeline
-The pipeline is run by `orch` (deterministic orchestrator, config in `.agents/orchestrator.toml`): `orch run --issue <n>`, `orch review --pr <n>`, `orch fix --pr <n>`, `orch status`.
+The pipeline is run by `orch` (deterministic orchestrator, config in `.agents/orchestrator.toml`): `orch run --issue <n>`, `orch run --max <N> --worker <engine:model> --reviewer <engine:model>`, `orch review --pr <n>`, `orch fix --pr <n>`, `orch status`.
+
+- **Default autonomous batch flow:** When asked to solve $N$ conjectures with a chosen worker family (Gemini or Claude), the interactive agent scouts open targets with verified attack plans, opens `open-target` issues, and hands off execution to `orch run --max <N>` with the reviewer set to the **opposite model family** (`Gemini ↔ Claude`). `orch` processes issues sequentially (never parallel `agy -p` calls); internal subagents may still be used inside a single worker session.
 
 1. Every target has a tracking Issue (template *Conjecture target*). Labels:
    - `open-target` – ready to be picked; `claimed` – an agent is on it;
@@ -45,7 +47,7 @@ The pipeline is run by `orch` (deterministic orchestrator, config in `.agents/or
 3. Implement, run `python3 scripts/check_repo.py` (and `bash scripts/verify_lean.sh` if `lake` is installed), commit with Conventional Commits.
 4. **Under `orch`:** do not push, open PRs or touch labels (you have no GitHub access). Report the outcome label you want (`proved` / `counterexample` / `partial-result`, plus `lean-verified` only for a full `✅`); `orch` pushes, opens the PR with `Closes #<issue>` and `needs-audit`, waits for CI, and runs the review.
    **Working by hand:** push and open the PR yourself with the same labels.
-5. **Never enable auto-merge yourself.** Only after CI is green and the independent review (section 6) passes is the PR merged, and changes to the gates (`.github/workflows/`, `lean/AxiomAudit.lean`, `scripts/check_repo.py`, `scripts/verify_lean.sh`) always need a human.
+5. **Auto-merge policy:** Never enable GitHub auto-merge *before* the independent review (section 6) passes. Once CI (`python-checks` and `lean-checks`) is green **and** the independent review passes, the PR is merged automatically (handled by `orch` via `auto_merge = true`, or directly when working by hand), except changes to the gates (`.github/workflows/`, `lean/AxiomAudit.lean`, `scripts/check_repo.py`, `scripts/verify_lean.sh`, `.agents/`) which always need a human.
 6. If a check fails, inspect it with `gh run view --log-failed`, fix and push to the same branch.
 
 ## 5. Budget and Stop Conditions
