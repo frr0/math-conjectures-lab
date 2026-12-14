@@ -20,7 +20,7 @@ Personal research lab for automated & AI-assisted mathematical conjecture explor
 | 10 | OEIS A001227 (Pol 2017: $a(n) = A067742(n) + 2\,A131576(n) = A082647(n) + A131576(n)$) | Proved (odd divisors split at $d^2 = 2n$) | ✅ | [oeis-a001227](results/oeis-a001227/) |
 | 11 | OEIS A133907 (Ordowski 2018: least prime with $\binom{n+p}{p} \equiv 1$ = least prime with $\sum_{k\le n} k^{p-1} \equiv n \pmod p$) | Proved (Lucas + Fermat: both $\iff p \mid \lfloor n/p \rfloor$) | ✅ | [oeis-a133907](results/oeis-a133907/) |
 | 12 | OEIS A360635 (Spezia 2023: image of $\min\{k : p(k+1)-p(k) \ge n\}$ is $\mathbb{N} \setminus \{2,4,6\}$) | Proved (injective max-part bump + repeated-max witness) | ✅ | [oeis-a360635](results/oeis-a360635/) |
-| 13 | OEIS A394576 (Thanh 2026: Conjectures 1–3 on $a(n) \le \lfloor(4n-1)/3\rfloor$, stable blocks $[S(k),E(k)]$, and gap words $X^{A_k}Y^{B_k}X^{C_k}(1)$) | Proved (exact 3-inflation of skipped residues mod 4) | ✅ | [oeis-a394576](results/oeis-a394576/) |
+| 13 | OEIS A394576 (Thanh 2026: Conjectures 1–3 on $a(n) \le \lfloor(4n-1)/3\rfloor$, stable blocks $[S(k), E(k)]$, and gap words $X^{A(k)} Y^{B(k)} X^{C(k)} (1)$) | Proved (exact 3-inflation of skipped residues mod 4) | ✅ | [oeis-a394576](results/oeis-a394576/) |
 
 ### Verification Legend
 - ✅ **Lean-verified**: Complete Lean 4 proof checked with zero `sorry` and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
