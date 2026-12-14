@@ -19,6 +19,7 @@ Personal research lab for automated & AI-assisted mathematical conjecture explor
 | 9 | OEIS A004215 (Neumann 2020: #terms $< 2^n$ equals A023105$(n) - 2$) | Proved (shared recurrence $X(m+3) = 2^m + X(m+1)$) | 🟢 | [oeis-a004215](results/oeis-a004215/) |
 | 10 | OEIS A001227 (Pol 2017: $a(n) = A067742(n) + 2\,A131576(n) = A082647(n) + A131576(n)$) | Proved (odd divisors split at $d^2 = 2n$) | ✅ | [oeis-a001227](results/oeis-a001227/) |
 | 11 | OEIS A133907 (Ordowski 2018: least prime with $\binom{n+p}{p} \equiv 1$ = least prime with $\sum_{k\le n} k^{p-1} \equiv n \pmod p$) | Proved (Lucas + Fermat: both $\iff p \mid \lfloor n/p \rfloor$) | ✅ | [oeis-a133907](results/oeis-a133907/) |
+| 12 | OEIS A360635 (Spezia 2023: image of $\min\{k : p(k+1)-p(k) \ge n\}$ is $\mathbb{N} \setminus \{2,4,6\}$) | Proved (injective max-part bump + repeated-max witness) | ✅ | [oeis-a360635](results/oeis-a360635/) |
 
 ### Verification Legend
 - ✅ **Lean-verified**: Complete Lean 4 proof checked with zero `sorry` and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
