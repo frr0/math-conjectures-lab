@@ -34,7 +34,7 @@ Before claiming a conjecture is resolved, complete every gate in order:
 ## 4. Automated GitHub Pipeline
 The pipeline is run by `orch` (deterministic orchestrator, config in `.agents/orchestrator.toml`): `orch run --issue <n>`, `orch run --max <N> --worker <engine:model> --reviewer <engine:model>`, `orch review --pr <n>`, `orch fix --pr <n>`, `orch status`.
 
-- **Default autonomous batch flow:** When asked to solve $N$ conjectures with a chosen worker family (Gemini or Claude), the interactive agent scouts open targets with verified attack plans, opens `open-target` issues, and hands off execution to `orch run --max <N>` with the reviewer set to the **opposite model family** (`Gemini ↔ Claude`). `orch` processes issues sequentially (never parallel `agy -p` calls); internal subagents may still be used inside a single worker session.
+- **Default autonomous batch flow:** When asked to solve $N$ conjectures with a chosen worker family (Gemini or Claude), the interactive agent scouts open targets with verified attack plans, opens `open-target` issues, and hands off execution to `orch run --max <N>` with the reviewer set to the **opposite model family** (`Gemini ↔ Claude`). `orch` processes issues sequentially (one agent at a time, no subagents, never parallel `agy -p` calls).
 
 1. Every target has a tracking Issue (template *Conjecture target*). Labels:
    - `open-target` – ready to be picked; `claimed` – an agent is on it;
