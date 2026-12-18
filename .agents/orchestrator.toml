@@ -40,9 +40,14 @@ model = "sonnet"
 timeout_min = 60
 budget_usd = 3.0
 
+[roles.worker.fallback]
+engine = "agy"
+model = "claude-sonnet-5-5-medium"
+timeout_min = 60
+
 [roles.reviewer]
 engine = "agy"
-model = "gemini-4-carbon-medium"
+model = "gemini-4-neon-medium"
 timeout_min = 20
 
 [roles.reviewer.fallback]
