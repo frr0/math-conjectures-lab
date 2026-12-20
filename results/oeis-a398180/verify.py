@@ -18,6 +18,11 @@ from __future__ import annotations
 from functools import lru_cache
 
 # Published OEIS data (offset 0 for every list below).
+# A002627: 0, 1, 3, 10, 41, 206, 1237, 8660, ...
+A002627 = [
+    0, 1, 3, 10, 41, 206, 1237, 8660, 69281, 623530, 6235301, 68588312,
+    823059745, 10699776686,
+]
 # A125062: 1, 1, 4, 15, 68, 370, 2364, 17388, 144864, 1349136, ...
 A125062 = [
     1, 1, 4, 15, 68, 370, 2364, 17388, 144864, 1349136, 13894560,
@@ -105,6 +110,10 @@ def main() -> int:
 
     # 2. Published prefixes match the recurrences used in Lean, plus the
     #    closed forms used in the proofs.
+    for n in range(1, len(A002627)):
+        assert A002627[n] == n * A002627[n - 1] + 1, ("A002627", n)
+    for n in range(len(A193657)):
+        assert A193657[n] == A002627[n + 1] - A002627[n], ("A193657 first diff", n)
     for i, value in enumerate(A125062):
         assert a125062(i) == value, ("A125062", i, a125062(i), value)
     for i, value in enumerate(A193657):

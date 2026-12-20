@@ -22,7 +22,7 @@ Personal research lab for automated & AI-assisted mathematical conjecture explor
 | 12 | OEIS A360635 (Spezia 2023: image of $\min\{k : p(k+1)-p(k) \ge n\}$ is $\mathbb{N} \setminus \{2,4,6\}$) | Proved (injective max-part bump + repeated-max witness) | ✅ | [oeis-a360635](results/oeis-a360635/) |
 | 13 | OEIS A394576 (Thanh 2026: Conjectures 1–3 on $a(n) \le \lfloor(4n-1)/3\rfloor$, stable blocks $[S(k), E(k)]$, and gap words $X^{A(k)} Y^{B(k)} X^{C(k)} (1)$) | Proved (exact 3-inflation of skipped residues mod 4) | ✅ | [oeis-a394576](results/oeis-a394576/) |
 | 14 | OEIS A382814 (Kagey 2025: Fibonachos $a(n) = n/2 \iff n \in \{2,8,10,32\}$; for $n > 32$, $a(n) > n/2 \iff n \in [F_m-1, F_{m+1}-2]$ for odd $m$) | Proved (phase recurrence + inductive bound $|2a(n)-n| \le F_{m-2}-2$) | ✅ | [oeis-a382814](results/oeis-a382814/) |
-| 15 | OEIS A398180 (Granvik 2026: triangle $T(n,1)=1$, $T(n,k)=(n-1)\sum_{i=1}^{n-1}T(n-i,k-1)$; five conjectures on columns, diagonal and sums) | Proved (elementary recurrences for columns, rows and alternating sums) | ✅ | [oeis-a398180](results/oeis-a398180/) |
+| 15 | OEIS A398180 (Granvik 2026: triangle $T(n,1)=1$, $T(n,k)=(n-1)\sum_{i=1}^{n-1}T(n-i,k-1)$; five conjectures on columns, diagonal and sums) | Proved (elementary recurrences; Lean caveat: A125062 via OEIS FORMULA recurrence) | 🟡 | [oeis-a398180](results/oeis-a398180/) |
 
 ### Verification Legend
 - ✅ **Lean-verified**: Complete Lean 4 proof checked with zero `sorry` and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
