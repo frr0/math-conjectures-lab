@@ -1,8 +1,8 @@
 # OEIS A398180 — Mats Granvik's Triangle Conjectures
 
 - **Source:** [OEIS A398180](https://oeis.org/A398180) (`COMMENTS` section, Mats Granvik, Aug 29 2026)
-- **Status:** Proved
-- **Verification:** ✅
+- **Status:** Proved (with one formal-definition caveat: see the A125062 note below)
+- **Verification:** 🟡
 
 ## Exact Statement
 
@@ -18,8 +18,8 @@ Explicitly, with the offset-0 sequences
 
 - [A000290](https://oeis.org/A000290): $a(n) = n^2$,
 - [A000142](https://oeis.org/A000142): $a(n) = n!$,
-- [A125062](https://oeis.org/A125062): $1, 1, 4, 15, 68, 370, \dots$,
-- [A193657](https://oeis.org/A193657): $1, 2, 7, 31, 165, 1031, \dots$,
+- [A125062](https://oeis.org/A125062): $1, 1, 4, 15, 68, 370, \dots$, named "Number of increasing trees with hills of height 1",
+- [A193657](https://oeis.org/A193657): $1, 2, 7, 31, 165, 1031, \dots$, named "First difference of A002627", with [A002627](https://oeis.org/A002627) $0, 1, 3, 10, 41, 206, \dots$ named "$a(n) = n\,a(n-1) + 1$, $a(0) = 0$",
 - [A000255](https://oeis.org/A000255): $1, 1, 3, 11, 53, 309, \dots$,
 
 the five claims are, for all $n \ge 1$ (and $n \ge 0$ for the last one):
@@ -30,14 +30,17 @@ the five claims are, for all $n \ge 1$ (and $n \ge 0$ for the last one):
 4. **Row sums:** $\sum_{k=1}^{n} T(n,k) = \operatorname{A193657}(n-1)$.
 5. **Alternating sum:** $\sum_{k=1}^{n+3} (-1)^{n+k} T(n+3,k) = \operatorname{A000255}(n)$.
 
-The three OEIS sequences without an elementary closed form are defined by exactly the recurrences recorded in their OEIS entries:
+How the sequences are represented in the formalization:
 
-- **A125062** (`FORMULA`, Vaclav Kotesovec): $a(0)=1,a(1)=1,a(2)=4,a(3)=15$, and for $n \ge 4$,
-  $$a(n) = 2(n-1)a(n-1) - (n^2-4n+5)a(n-2) - (n-3)(n-2)a(n-3).$$
-- **A193657** (`FORMULA`, R. J. Mathar): $a(0)=1, a(1)=2$, and for $n \ge 2$,
-  $$a(n) = (n+2)a(n-1) - (n-1)a(n-2).$$
+- **A002627** (`NAME`): $c(0)=0$ and $c(n)=n\,c(n-1)+1$ for $n \ge 1$.
+- **A193657** (`NAME`): the first difference of A002627, $a(n) = c(n+1)-c(n)$. Its OEIS `FORMULA` recurrence $a(0)=1$, $a(1)=2$, $a(n)=(n+2)a(n-1)-(n-1)a(n-2)$ ($n\ge2$) is then **proved** from the name (Lemma in Section 4 below).
 - **A000255** (`NAME`): $a(0)=a(1)=1$, and for $n \ge 2$,
   $$a(n) = n\,a(n-1) + (n-1)\,a(n-2).$$
+- **A125062** (`FORMULA`, Vaclav Kotesovec): $a(0)=1,a(1)=1,a(2)=4,a(3)=15$, and for $n \ge 4$,
+  $$a(n) = 2(n-1)a(n-1) - (n^2-4n+5)a(n-2) - (n-3)(n-2)a(n-3).$$
+  **Caveat (why the verification is 🟡).** The OEIS entry describes A125062 only by the combinatorial name "Number of increasing trees with hills of height 1" and gives no formal definition of that class in the entry. The formalization therefore takes the recurrence recorded in the `FORMULA` section as its definition of A125062. The equivalence between this recurrence and the combinatorial name is not formalized in Lean; Conjecture 3 is proved for this recurrence-defined sequence. (The recurrence is the one stated by the OEIS entry and its published terms match.)
+
+The `verify.py` script checks the published prefixes of A125062, A193657 and A000255 against these recurrences as well as the five conjectures.
 
 ## Literature Check
 
@@ -124,7 +127,7 @@ $$
 $$
 Hence $a(n) = n\,a(n-1)+n\,(n-2)!$, completing the induction. $\square$
 
-Now $B(1)=T(2,1)=1=a(1)$, $B(2)=T(3,2)=4=a(2)$, $B(3)=T(4,3)=15=a(3)$, and both $B$ and $a$ satisfy the first-order recurrence (2) for $n \ge 4$ (for $B$ this is (2); for $a$ this is the Lemma). Hence $T(n+1,n)=a(n)=\operatorname{A125062}(n)$ for all $n \ge 1$.
+Now $B(1)=T(2,1)=1=a(1)$, $B(2)=T(3,2)=4=a(2)$, $B(3)=T(4,3)=15=a(3)$, and both $B$ and $a$ satisfy the first-order recurrence (2) for $n \ge 4$ (for $B$ this is (2); for $a$ this is the Lemma). Hence $T(n+1,n)=a(n)$ for all $n \ge 1$, where $a$ is the sequence defined by the A125062 recurrence; see the A125062 caveat above about the combinatorial name.
 
 ### 4. Row sums
 
@@ -156,9 +159,31 @@ Since $Q(m-2)=1+(m-2)Q(m-3)$ and $R(m-2)=1+(m-3)Q(m-3)$,
 $$1+(m-3)Q(m-2) = 1+(m-3)+(m-3)(m-2)Q(m-3) = (m-2)\bigl(1+(m-3)Q(m-3)\bigr) = (m-2)R(m-2).$$
 Hence $(m+1)R(m-1)-R(m)=(m-2)R(m-2)$, which is the lemma. $\square$
 
-Set $a(n) = R(n+1)$ for $n \ge 0$. Then $a(0)=R(1)=1$, $a(1)=R(2)=1+1=2$, and for $n \ge 2$ the lemma with $m=n+1 \ge 3$ gives
-$$a(n) = R(n+1) = (n+2)R(n) - (n-1)R(n-1) = (n+2)a(n-1)-(n-1)a(n-2).$$
-Thus $(a(n))_{n\ge0}$ satisfies the recurrence recorded for OEIS A193657 with the same initial values $a(0)=1,a(1)=2$, hence $a(n)=\operatorname{A193657}(n)$, i.e. $R(n)=\operatorname{A193657}(n-1)$ for all $n \ge 1$.
+Set $R(n+1)=a(n)$ for $n\ge0$. Then $a(0)=R(1)=1$, $a(1)=R(2)=1+1=2$, and for $n \ge 2$ the lemma with $m=n+1 \ge 3$ gives
+$$a(n) = (n+2)R(n) - (n-1)R(n-1) = (n+2)a(n-1)-(n-1)a(n-2). \tag{6}$$
+
+Now let $c(n)=\operatorname{A002627}(n)$, so $c(0)=0$ and $c(n+1)=(n+1)c(n)+1$, and let $d(n)=c(n+1)-c(n)=\operatorname{A193657}(n)$ by definition (first difference of A002627). Then
+$$d(n) = (n+1)c(n)+1-c(n) = n\,c(n)+1. \tag{7}$$
+In particular $d(0)=0\cdot0+1=1$ and $d(1)=1\cdot c(1)+1=1\cdot1+1=2$. For $m\ge0$, using $c(m+2)=(m+2)c(m+1)+1$ and $c(m+1)=(m+1)c(m)+1$:
+$$
+\begin{aligned}
+d(m+2) &= (m+2)c(m+2)+1 = (m+2)\bigl[(m+2)c(m+1)+1\bigr]+1,\\
+(m+4)d(m+1)-(m+1)d(m)
+&= (m+4)\bigl[(m+1)c(m+1)+1\bigr] - (m+1)\bigl[m\,c(m)+1\bigr]\\
+&= (m+4)(m+1)c(m+1) - m(m+1)c(m) + 3.
+\end{aligned}
+$$
+Substituting $c(m+1)=(m+1)c(m)+1$ in both expressions:
+$$
+d(m+2) = (m+1)(m+2)^2 c(m) + m^2+5m+7,
+$$
+and
+$$
+(m+4)d(m+1)-(m+1)d(m)
+= (m+1)\bigl[(m+4)(m+1)-m\bigr]c(m)+(m+4)(m+1)+3
+= (m+1)(m+2)^2 c(m) + m^2+5m+7.
+$$
+Hence $d(m+2)=(m+4)d(m+1)-(m+1)d(m)$ for all $m\ge0$, i.e. $d(n)=(n+2)d(n-1)-(n-1)d(n-2)$ for $n\ge2$. By (6) and induction, $a(n)=d(n)=\operatorname{A193657}(n)$ for all $n\ge0$, so $R(n)=\operatorname{A193657}(n-1)$ for all $n \ge 1$.
 
 ### 5. Alternating sum
 
@@ -213,3 +238,5 @@ $$\operatorname{A000255}(n) = (-1)^{n} S(n+3) = \sum_{k=1}^{n+3} (-1)^{n+k} T(n+
 ## Formal Verification
 
 Formalized in Lean 4 in [OeisA398180.lean](../../lean/ConjectureLab/OeisA398180.lean) (main theorems `ConjectureLab.OeisA398180.a000142_diagonal`, `a125062_subdiagonal`, `a000290_second_column`, `a193657_row_sums`, `a000255_alternating_sum`) and [Proof.lean](../../lean/ConjectureLab/OeisA398180/Proof.lean), verified with zero `sorry` and only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+All five theorems compile against the definitions described above. Because `A125062` is represented by its OEIS `FORMULA` recurrence rather than a formalization of its combinatorial OEIS name (see the caveat in Exact Statement), the overall verification label is 🟡 (partial Lean alignment) rather than ✅: Conjectures 1, 2, 4 and 5 match their OEIS names directly, while Conjecture 3 is conditional on the A125062 representation. `A193657` is defined via its OEIS name "First difference of A002627", with `A002627` defined by its OEIS name.

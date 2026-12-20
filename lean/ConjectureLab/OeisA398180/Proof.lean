@@ -18,10 +18,13 @@ conjectures:
 5. `Sum_{k=1..n+3} (-1)^(n+k) T(n+3, k) = A000255(n)`.
 
 All five are proved in this module (the main statements are exposed in
-`ConjectureLab.OeisA398180`).  The sequences `A125062`, `A193657` and
-`A000255` are introduced through the recurrences recorded in their OEIS
-entries, and the triangle quantities are shown to satisfy the same
-recurrences with the same initial values.
+`ConjectureLab.OeisA398180`).  `A000255` is defined by the recurrence in its
+OEIS NAME, and `A193657` is defined by its OEIS NAME "First difference of
+A002627" (with `A002627` defined by the recurrence in its OEIS NAME).
+`A125062` is only described in OEIS by the combinatorial name "Number of
+increasing trees with hills of height 1" without a formal definition in the
+entry; here it is represented by the recurrence recorded in its OEIS FORMULA
+section, and the equivalence with the combinatorial name is not formalized.
 -/
 
 namespace ConjectureLab.OeisA398180
@@ -122,9 +125,13 @@ theorem diagonal : ∀ n, 1 ≤ n → T n n = (n - 1).factorial
       have h2 : n + 2 - 1 = n + 1 := by omega
       rw [h1, h2, Nat.factorial_succ]
 
-/-- OEIS A125062 (offset 0), defined by the recurrence recorded there:
-`a(0) = a(1) = 1`, `a(2) = 4`, `a(3) = 15`, and for `n >= 4`
-`a(n) = 2(n-1)a(n-1) - (n^2 - 4n + 5)a(n-2) - (n-3)(n-2)a(n-3)`. -/
+/-- OEIS A125062 (offset 0), represented by the recurrence recorded in its
+OEIS FORMULA section: `a(0) = a(1) = 1`, `a(2) = 4`, `a(3) = 15`, and for
+`n >= 4`
+`a(n) = 2(n-1)a(n-1) - (n^2 - 4n + 5)a(n-2) - (n-3)(n-2)a(n-3)`.
+(The OEIS NAME is the combinatorial class "Number of increasing trees with
+hills of height 1", which the entry does not define formally; the equivalence
+with this recurrence is not formalized.) -/
 def a125062 : ℕ → ℤ
   | 0 => 1
   | 1 => 1
@@ -318,12 +325,37 @@ lemma rowSum_step (k : ℕ) :
   rw [h3z, h2z, h1z, e2, e1]
   ring
 
-/-- OEIS A193657 (offset 0), defined by the recurrence recorded there:
-`a(0) = 1`, `a(1) = 2`, `a(n) = (n+2) a(n-1) - (n-1) a(n-2)` for `n >= 2`. -/
-def a193657 : ℕ → ℤ
-  | 0 => 1
-  | 1 => 2
-  | n + 2 => ((n : ℤ) + 4) * a193657 (n + 1) - ((n : ℤ) + 1) * a193657 n
+/-- OEIS A002627 (offset 0), defined by its OEIS NAME:
+`a(n) = n*a(n-1) + 1`, `a(0) = 0`. -/
+def a002627 : ℕ → ℤ
+  | 0 => 0
+  | n + 1 => ((n : ℤ) + 1) * a002627 n + 1
+
+/-- OEIS A193657 (offset 0), defined by its OEIS NAME "First difference of
+A002627": `a(n) = A002627(n+1) - A002627(n)`. -/
+def a193657 (n : ℕ) : ℤ := a002627 (n + 1) - a002627 n
+
+/-- The first difference of `A002627` is `n * A002627(n) + 1`. -/
+lemma a193657_eq (n : ℕ) : a193657 n = (n : ℤ) * a002627 n + 1 := by
+  cases n with
+  | zero => simp [a193657, a002627]
+  | succ n =>
+      unfold a193657
+      have h : a002627 (n + 1 + 1) = ((n : ℤ) + 2) * a002627 (n + 1) + 1 := rfl
+      have h0 : a002627 (n + 1) = ((n : ℤ) + 1) * a002627 n + 1 := rfl
+      rw [h, h0]
+      push_cast
+      ring
+
+/-- The second-order recurrence recorded in OEIS A193657 for its sequence. -/
+lemma a193657_rec (m : ℕ) :
+    a193657 (m + 2) = ((m : ℤ) + 4) * a193657 (m + 1) - ((m : ℤ) + 1) * a193657 m := by
+  rw [a193657_eq (m + 2), a193657_eq (m + 1), a193657_eq m]
+  have h1 : a002627 (m + 1) = ((m : ℤ) + 1) * a002627 m + 1 := rfl
+  have h2 : a002627 (m + 2) = ((m : ℤ) + 2) * a002627 (m + 1) + 1 := rfl
+  rw [h2, h1]
+  push_cast
+  ring
 
 /-- Conjecture (4): the row sums are `A193657`. -/
 theorem row_sums : ∀ n, ((rowSum (n + 1) : ℕ) : ℤ) = a193657 n
@@ -334,8 +366,7 @@ theorem row_sums : ∀ n, ((rowSum (n + 1) : ℕ) : ℤ) = a193657 n
       have ih1 := row_sums (n + 1)
       have ih2 := row_sums n
       show ((rowSum (n + 3) : ℕ) : ℤ) = a193657 (n + 2)
-      rw [hstep, ih1, ih2]
-      rfl
+      rw [hstep, ih1, ih2, a193657_rec n]
 
 /-- Prefix sums for integer-valued functions. -/
 def prefZ (f : ℕ → ℤ) : ℕ → ℤ
