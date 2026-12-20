@@ -13,6 +13,7 @@ import ConjectureLab.OeisA133907
 import ConjectureLab.OeisA360635
 import ConjectureLab.OeisA394576
 import ConjectureLab.OeisA382814
+import ConjectureLab.OeisA398180
 
 -- Root module for formally verified conjectures in math-conjectures-lab.
 -- Import verified theorem modules here so `lake build` checks them automatically.
